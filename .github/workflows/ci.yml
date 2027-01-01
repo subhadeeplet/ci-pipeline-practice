@@ -1,26 +1,27 @@
 name: ci-pipeline-practice
 
 on:
-    push:
-        branches:
-            -main
-    pull_request:
-        branches:
-            -main
+  push:
+    branches:
+      - main
 
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
     runs-on: ubuntu-latest
 
-    jobs:
-        test:
-            steps:
-                -name: Checkout code
-                 uses: actions/checkout@v4
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-                 -name: starting a pipeline
-                  run: echo "Starting a pipeline"
-                  
-                  -name: Current working directory
-                   run: pwd
-                   
-                   -name: List files in this repo
-                    run: ls -la 
+      - name: Starting a pipeline
+        run: echo "Starting pipeline"
+
+      - name: Current working directory
+        run: pwd
+
+      - name: List files in this repo
+        run: ls -la
